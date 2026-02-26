@@ -13,10 +13,18 @@ out/
 .project
 
 ### Maven output
-target/*
+target/
+/target/
 */target/
 **/target/
 **/target/**
+target/**/*
+**/target/**/*
+target/classes/
+target/test-classes/
+target/generated-sources/
+target/maven-archiver/
+target/maven-status/
 
 ### Java ###
 *.class
