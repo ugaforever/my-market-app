@@ -25,12 +25,14 @@ public class Order {
     private Long id;
 
     @Column(name = "order_date")
+    @Builder.Default
     private LocalDateTime orderDate = LocalDateTime.now();
 
     @Column(name = "total_amount")
     private Double totalAmount;
 
     @Column(name = "status")
+    @Builder.Default
     private String status = "NEW";
 
     @OneToMany(cascade = CascadeType.ALL)
