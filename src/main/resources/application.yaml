@@ -9,6 +9,10 @@ spring:
     username: dev
     password: dev
     driver-class-name: com.mysql.cj.jdbc.Driver
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
 
   jpa:
     hibernate:
@@ -22,5 +26,5 @@ spring:
 
 logging:
   level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: DEBUG
+    ru.ugaforever.my_market_app: DEBUG
