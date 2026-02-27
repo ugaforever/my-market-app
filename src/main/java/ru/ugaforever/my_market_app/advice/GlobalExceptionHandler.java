@@ -30,7 +30,7 @@ public class GlobalExceptionHandler {
         model.addAttribute("path", request.getRequestURI());
         model.addAttribute("timestamp", LocalDateTime.now());
         model.addAttribute("status", 404);
-        return "error/404";  // Шаблон error/404.html
+        return "error/404";
     }
 
     // ==================== 400 ОШИБКИ (BAD REQUEST) ====================
