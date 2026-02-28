@@ -65,7 +65,7 @@ public class ItemController {
                 search, sortedPageable);
 
         // Разбиваем список товаров на ряды по 3 в ряд
-        List<List<ItemDto>> itemsRows = forDisplay(itemsPage.getContent());
+        List<List<ItemDto>> itemsRows = groupItemsForDisplay(itemsPage.getContent(), 3);
 
         // Добавляем информацию о количестве в корзине
 /*        itemsPage.getContent().forEach(item ->
@@ -91,15 +91,6 @@ public class ItemController {
             @RequestParam(required = false, defaultValue = "5") int pageSize,
             Model model) {
 
-        // Логируем действие
-        System.out.println("=== ДЕЙСТВИЕ С ТОВАРОМ ===");
-        System.out.println("ID: " + id);
-        System.out.println("Action: " + action);
-        System.out.println("Search: " + search);
-        System.out.println("Sort: " + sort);
-        System.out.println("Page: " + pageNumber);
-        System.out.println("Size: " + pageSize);
-
         if (pageNumber < 1) {
             pageNumber = 1;
         }
@@ -122,15 +113,27 @@ public class ItemController {
                 + "&pageSize=" + pageSize;
     }
 
-    private List<List<ItemDto>> forDisplay(List<ItemDto> items){
-        List<List<ItemDto>> result = new ArrayList<>();
-        for (int i = 0; i < items.size(); i += 3) {
-            int end = Math.min(i + 3, items.size());
-            List<ItemDto> row = items.subList(i, end);
-            result.add(row);
+    private List<List<ItemDto>> groupItemsForDisplay(List<ItemDto> items, int itemsPerRow){
+        List<List<ItemDto>> rows = new ArrayList<>();
+        for (int i = 0; i < items.size(); i += itemsPerRow) {
+            int end = Math.min(i + itemsPerRow, items.size());
+            List<ItemDto> row = new ArrayList<>(items.subList(i, end));
+
+            while (row.size() < itemsPerRow) {
+                row.add(ItemDto.builder()
+                        .id(-1L)
+                        .title("")
+                        .description("")
+                        .price(0D)
+                        .imgPath("")
+                        .count(0)
+                        .build());
+            }
+
+            rows.add(row);
         }
 
-        return result;
+        return rows;
     }
 
     /**

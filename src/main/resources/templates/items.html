@@ -57,7 +57,7 @@
                         <img th:src="${'/'+item.imgPath}" class="card-img-top" alt="Нет изображения">
                     </a>
                     <div class="card-body">
-                        <h5 class="card-title" th:text="${item.title}"></h5>
+                        <h5 class="card-title" th:text="${item.title}"></h5>ы
                         <h5>
                             <span class="badge text-bg-success justify-content-end" th:text="${item.price}+' руб.'"></span>
                         </h5>
@@ -83,9 +83,9 @@
         <div class="row p-2">
             <div class="col">
                 <div class="hstack gap-3 justify-content-center">
-                    <button type="submit" class="btn btn-light" th:if="${paging.hasPrevious()}" name="pageNumber" th:value="${paging.number-1}" form="main">&larr;</button>
-                    <span th:text="${'Страница: '+paging.number}"></span>
-                    <button type="submit" class="btn btn-light" th:if="${paging.hasNext()}" name="pageNumber" th:value="${paging.number+1}" form="main">&rarr;</button>
+                    <button type="submit" class="btn btn-light" th:if="${paging.hasPrevious()}" name="pageNumber" th:value="${paging.number}" form="main">&larr;</button>
+                    <span th:text="'Страница: ' + (${paging.number} + 1)"></span>
+                    <button type="submit" class="btn btn-light" th:if="${paging.hasNext()}" name="pageNumber" th:value="${paging.number+2}" form="main">&rarr;</button>
                 </div>
             </div>
         </div>

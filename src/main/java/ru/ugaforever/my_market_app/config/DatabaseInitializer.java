@@ -23,7 +23,7 @@ public class DatabaseInitializer implements CommandLineRunner {
                     .title("Товар № " + i)
                     .price((double)Math.round(i * 1000 / 3))
                     .description("Описание товара № " + i)
-                    .imgPath(String.format("/images/%d.jpg", i))
+                    .imgPath(String.format("images/%d.jpg", i))
                     .build());
         }
 
