@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import ru.ugaforever.my_market_app.dto.ItemDto;
 import ru.ugaforever.my_market_app.entity.Item;
+import ru.ugaforever.my_market_app.service.CartService;
 import ru.ugaforever.my_market_app.service.ItemService;
 import ru.ugaforever.my_market_app.util.ItemUtils;
 
@@ -21,13 +22,15 @@ import java.util.List;
 public class ItemController {
 
     private final ItemService itemService;
+    private final CartService cartService;
 
-    public ItemController(ItemService itemService) {
+    public ItemController(ItemService itemService, CartService cartService) {
         this.itemService = itemService;
+        this.cartService = cartService;
     }
 
     /**
-     * Главная страница проекта с витриной товаров, доступная по адресам / и /items.     *
+     * Главная страница проекта с витриной товаров, доступная по адресам / и /items
      *
      * GET /?search=[search]&sort=[sort]&pageNumber=[pageNumber]&pageSize=[pageSize]
      * GET /items?search=[search]&sort=[sort]&pageNumber=[pageNumber]&pageSize=[pageSize]
@@ -68,10 +71,10 @@ public class ItemController {
         // Разбиваем список товаров на ряды по 3 в ряд
         List<List<ItemDto>> itemsRows = ItemUtils.groupItemsForDisplay(itemsPage.getContent(), 3);
 
-        // Добавляем информацию о количестве в корзине (в слой SERVICE перенести)
-        /*itemsPage.getContent().forEach(item ->
-                item.setCount(cart.getItemCount(item.getId()))
-        );*/
+        // Добавляем информацию о количестве в корзине
+        itemsPage.getContent().forEach(item ->
+                item.setCount(cartService.getCountInCart(item.getId()))
+        );
 
         ModelAndView modelAndView = new ModelAndView("items");
         modelAndView.addObject("items", itemsRows);
@@ -83,7 +86,7 @@ public class ItemController {
     }
 
     /**
-     * Страница с конкретным товаром, доступная по адресу /items/{id}.
+     * Страница с конкретным товаром, доступная по адресу /items/{id}
      * @param id - товар
      */
     @GetMapping("/items/{id}")
@@ -124,11 +127,11 @@ public class ItemController {
             pageNumber = 1;
         }
 
-        // Обработка действий (добавить в корзину, убрать и т.д.)
+        // Обработка действий
         if ("PLUS".equals(action)) {
-            itemService.addToCart(id);
+            cartService.addToCart(id);
         } else if ("MINUS".equals(action)) {
-            itemService.removeFromCart(id);
+            cartService.removeFromCart(id);
         }
 
         // Перенаправляем обратно на страницу с сохранением параметров
@@ -156,10 +159,11 @@ public class ItemController {
 
         Item item = itemService.findById(id);
 
+        // Обработка действий
         if ("PLUS".equals(action)) {
-            itemService.addToCart(id);
+            cartService.addToCart(id);
         } else if ("MINUS".equals(action)) {
-            itemService.removeFromCart(id);
+            cartService.removeFromCart(id);
         }
 
         ModelAndView modelAndView = new ModelAndView("item");
