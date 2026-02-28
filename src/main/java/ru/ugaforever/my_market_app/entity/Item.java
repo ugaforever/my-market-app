@@ -36,8 +36,8 @@ public class Item {
     @Column(name = "img_path")
     private String imgPath;
 
-    //@Transient
-    //private Integer count = 0;           // Для отображения количества в корзине
+    @Transient //не храниться в БД, вычисляемое поле
+    private Integer count = 0;
 
     //по id
     @Override
