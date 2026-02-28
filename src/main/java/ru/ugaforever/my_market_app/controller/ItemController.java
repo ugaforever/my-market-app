@@ -1,5 +1,7 @@
 package ru.ugaforever.my_market_app.controller;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,17 +19,13 @@ import ru.ugaforever.my_market_app.util.ItemUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-
+@Slf4j  // (log)
 @Controller
+@RequiredArgsConstructor
 public class ItemController {
 
     private final ItemService itemService;
     private final CartService cartService;
-
-    public ItemController(ItemService itemService, CartService cartService) {
-        this.itemService = itemService;
-        this.cartService = cartService;
-    }
 
     /**
      * Главная страница проекта с витриной товаров, доступная по адресам / и /items
@@ -93,6 +91,9 @@ public class ItemController {
     public ModelAndView getItemById(@PathVariable Long id, Model model) {
         Item item = itemService.findById(id);
 
+        // Добавляем информацию о количестве в корзине
+        item.setCount(cartService.getCountInCart(item.getId()));
+
         ModelAndView modelAndView = new ModelAndView("item");
         modelAndView.addObject("item", item);
 
@@ -123,6 +124,10 @@ public class ItemController {
             @RequestParam(required = false, defaultValue = "5") int pageSize,
             Model model) {
 
+        //todo сделать через аспекты наконец-таки !!
+        /*log.info("Received request: id='{}', action='{}', search='{}', sort='{}', pageNumber='{}', pageSize='{}'",
+                id, action, search, sort, pageNumber, pageSize);*/
+
         if (pageNumber < 1) {
             pageNumber = 1;
         }
@@ -142,7 +147,7 @@ public class ItemController {
     }
 
     /**
-     * Уменьшение/увеличение количества товара в корзине со страницы товара в корзине
+     * Уменьшение/увеличение количества товара в корзине со страницы товара
      *
      * POST /items/{id}?action=[action]
      *
