@@ -1,6 +1,7 @@
 package ru.ugaforever.my_market_app.service;
 
 import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -14,17 +15,12 @@ import java.util.List;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ItemService {
 
     private final ItemRepository itemRepository;
     private final CartService cartService;
     private final ItemMapper itemMapper;
-
-    public ItemService(ItemRepository itemRepository, CartService cartService, ItemMapper itemMapper) {
-        this.itemRepository = itemRepository;
-        this.cartService = cartService;
-        this.itemMapper = itemMapper;
-    }
 
     public Page<ItemDto> findItemsWithFilters(String search, Pageable pageable) {
         Page<Item> page;

@@ -24,18 +24,10 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "order_date")
-    @Builder.Default
-    private LocalDateTime orderDate = LocalDateTime.now();
-
-    @Column(name = "total_amount")
-    private Double totalAmount;
-
-    @Column(name = "status")
-    @Builder.Default
-    private String status = "NEW";
+    @Column(name = "total_sum")
+    long totalSum;
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "order_id")
-    private List<OrderItem> orderItems;
+    private List<Item> items;
 }
