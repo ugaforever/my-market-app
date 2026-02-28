@@ -46,6 +46,10 @@ public class ItemController {
             @RequestParam(required = false, defaultValue = "5") int pageSize,
             Model model) {
 
+        if (pageNumber < 1) {
+            pageNumber = 1;
+        }
+
         // Конвертируем строку сортировки в Sort объект Spring Data
         Sort springSort = convertToSpringSort(sort);
 
@@ -75,6 +79,47 @@ public class ItemController {
         modelAndView.addObject("sort", sort);
 
         return modelAndView;
+    }
+
+    @PostMapping("/items")
+    public String handleItemAction(
+            @RequestParam Long id,
+            @RequestParam String action,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false, defaultValue = "NO") String sort,
+            @RequestParam(required = false, defaultValue = "1") int pageNumber,
+            @RequestParam(required = false, defaultValue = "5") int pageSize,
+            Model model) {
+
+        // Логируем действие
+        System.out.println("=== ДЕЙСТВИЕ С ТОВАРОМ ===");
+        System.out.println("ID: " + id);
+        System.out.println("Action: " + action);
+        System.out.println("Search: " + search);
+        System.out.println("Sort: " + sort);
+        System.out.println("Page: " + pageNumber);
+        System.out.println("Size: " + pageSize);
+
+        if (pageNumber < 1) {
+            pageNumber = 1;
+        }
+
+/*        // Обработка действий (добавить в корзину, убрать и т.д.)
+        if ("PLUS".equals(action)) {
+            // Добавить в корзину
+            itemService.addToCart(id);
+            System.out.println("✅ Товар " + id + " добавлен в корзину");
+        } else if ("MINUS".equals(action)) {
+            // Убрать из корзины
+            itemService.removeFromCart(id);
+            System.out.println("✅ Товар " + id + " убран из корзины");
+        }*/
+
+        // Перенаправляем обратно на страницу с сохранением параметров
+        return "redirect:/items?search=" + (search != null ? search : "")
+                + "&sort=" + sort
+                + "&pageNumber=" + pageNumber
+                + "&pageSize=" + pageSize;
     }
 
     private List<List<ItemDto>> forDisplay(List<ItemDto> items){
