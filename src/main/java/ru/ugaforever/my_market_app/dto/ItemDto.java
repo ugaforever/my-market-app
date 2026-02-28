@@ -18,7 +18,8 @@ public class ItemDto {
     private Double price;
     private String description;
     private String imgPath;
-    private Integer count;
+    @Builder.Default
+    private Integer count = 0;
 
     public Long id() { return id; }
     public String title() { return title; }
@@ -28,6 +29,20 @@ public class ItemDto {
 
     public Integer сount() {
         return count != null ? count : 0;
+    }
+
+    public void incrementCount() {
+        this.count = (this.count == null ? 0 : this.count) + 1;
+    }
+
+    public void decrementCount() {
+        if (this.count != null && this.count > 0) {
+            this.count--;
+        }
+    }
+
+    public boolean isInCart() {
+        return count != null && count > 0;
     }
 
     public static ItemDto fromEntity(Item item) {

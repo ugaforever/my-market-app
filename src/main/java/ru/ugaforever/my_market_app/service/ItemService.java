@@ -17,10 +17,12 @@ import java.util.List;
 public class ItemService {
 
     private final ItemRepository itemRepository;
+    private final CartService cartService;
     private final ItemMapper itemMapper;
 
-    public ItemService(ItemRepository itemRepository, ItemMapper itemMapper) {
+    public ItemService(ItemRepository itemRepository, CartService cartService, ItemMapper itemMapper) {
         this.itemRepository = itemRepository;
+        this.cartService = cartService;
         this.itemMapper = itemMapper;
     }
 
@@ -57,4 +59,28 @@ public class ItemService {
     public boolean existsById(Long id) {
         return itemRepository.existsById(id);
     }
+
+    // Добавление в корзину
+    public void addToCart(Long itemId) {
+        // Проверяем, что товар существует
+        if (!itemRepository.existsById(itemId)) {
+            throw new RuntimeException("Товар не найден: " + itemId);
+        }
+        //cartService.addToCart(itemId);
+    }
+
+    // Удаление из корзины
+    public void removeFromCart(Long itemId) {
+        //cartService.removeFromCart(itemId);
+    }
+
+    // Очистка корзины
+/*    public void clearCart() {
+        cartService.clearCart();
+    }*/
+
+    // Получение всех товаров в корзине
+/*    public Map<Long, Integer> getCartItems() {
+        return cartService.getCartItems();
+    }*/
 }
