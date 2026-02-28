@@ -11,6 +11,7 @@ import org.springframework.web.servlet.ModelAndView;
 import ru.ugaforever.my_market_app.dto.ItemDto;
 import ru.ugaforever.my_market_app.entity.Item;
 import ru.ugaforever.my_market_app.service.ItemService;
+import ru.ugaforever.my_market_app.util.ItemUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +52,7 @@ public class ItemController {
         }
 
         // Конвертируем строку сортировки в Sort объект Spring Data
-        Sort springSort = convertToSpringSort(sort);
+        Sort springSort = ItemUtils.convertToSpringSort(sort);
 
         // Создаем новый Pageable с нашей сортировкой
         Pageable sortedPageable = PageRequest.of(
@@ -65,7 +66,7 @@ public class ItemController {
                 search, sortedPageable);
 
         // Разбиваем список товаров на ряды по 3 в ряд
-        List<List<ItemDto>> itemsRows = groupItemsForDisplay(itemsPage.getContent(), 3);
+        List<List<ItemDto>> itemsRows = ItemUtils.groupItemsForDisplay(itemsPage.getContent(), 3);
 
         // Добавляем информацию о количестве в корзине (в слой SERVICE перенести)
         /*itemsPage.getContent().forEach(item ->
@@ -77,6 +78,20 @@ public class ItemController {
         modelAndView.addObject("paging", itemsPage);
         modelAndView.addObject("search", search);
         modelAndView.addObject("sort", sort);
+
+        return modelAndView;
+    }
+
+    /**
+     * Страница с конкретным товаром, доступная по адресу /items/{id}.
+     * @param id - товар
+     */
+    @GetMapping("/items/{id}")
+    public ModelAndView getItemById(@PathVariable Long id, Model model) {
+        Item item = itemService.findById(id);
+
+        ModelAndView modelAndView = new ModelAndView("item");
+        modelAndView.addObject("item", item);
 
         return modelAndView;
     }
@@ -124,12 +139,28 @@ public class ItemController {
     }
 
     /**
-     * Страница с конкретным товаром, доступная по адресу /items/{id}.
-     * @param id - товар
+     * Уменьшение/увеличение количества товара в корзине со страницы товара в корзине
+     *
+     * POST /items/{id}?action=[action]
+     *
+     * @param id        идентификатор товара
+     * @param action    обязательный параметр, объект действия с товаром, [action] — значение MINUS — уменьшить число товаров с id в корзине на один, PLUS — увеличить число товаров с id в корзине на один
+     * @param model
+     * @return
      */
-    @GetMapping("/items/{id}")
-    public ModelAndView getItemById(@PathVariable Long id, Model model) {
+    @PostMapping("/items/{id}")
+    public ModelAndView handleItemActionById(
+            @PathVariable Long id,
+            @RequestParam String action,
+            Model model) {
+
         Item item = itemService.findById(id);
+
+        if ("PLUS".equals(action)) {
+            itemService.addToCart(id);
+        } else if ("MINUS".equals(action)) {
+            itemService.removeFromCart(id);
+        }
 
         ModelAndView modelAndView = new ModelAndView("item");
         modelAndView.addObject("item", item);
@@ -139,44 +170,6 @@ public class ItemController {
 
 
 
-    private List<List<ItemDto>> groupItemsForDisplay(List<ItemDto> items, int itemsPerRow){
-        List<List<ItemDto>> rows = new ArrayList<>();
-        for (int i = 0; i < items.size(); i += itemsPerRow) {
-            int end = Math.min(i + itemsPerRow, items.size());
-            List<ItemDto> row = new ArrayList<>(items.subList(i, end));
-
-            while (row.size() < itemsPerRow) {
-                row.add(ItemDto.builder()
-                        .id(-1L)
-                        .title("")
-                        .description("")
-                        .price(0D)
-                        .imgPath("")
-                        .count(0)
-                        .build());
-            }
-
-            rows.add(row);
-        }
-
-        return rows;
-    }
-
-    /**
-     * Конвертация строки сортировки в Sort объект Spring Data
-     */
-    private Sort convertToSpringSort(String sortParam) {
-        if (sortParam == null) {
-            return Sort.unsorted();
-        }
-
-        //todo Magic string!!
-        return switch (sortParam.toUpperCase()) {
-            case "ALPHA" -> Sort.by(Sort.Direction.ASC, "title");
-            case "PRICE" -> Sort.by(Sort.Direction.ASC, "price");
-            default -> Sort.unsorted();
-        };
-    }
 
 
 
