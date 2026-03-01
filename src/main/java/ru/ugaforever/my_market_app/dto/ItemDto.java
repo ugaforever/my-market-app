@@ -1,11 +1,10 @@
 package ru.ugaforever.my_market_app.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import ru.ugaforever.my_market_app.entity.Item;
+
 
 @Data
 @Builder
