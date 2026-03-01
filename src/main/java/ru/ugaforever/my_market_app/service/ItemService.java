@@ -19,7 +19,6 @@ import java.util.List;
 public class ItemService {
 
     private final ItemRepository itemRepository;
-    private final CartService cartService;
     private final ItemMapper itemMapper;
 
     public Page<ItemDto> findItemsWithFilters(String search, Pageable pageable) {
@@ -32,7 +31,7 @@ public class ItemService {
             page = itemRepository.findAll(pageable);
         }
 
-        return page.map(ItemDto::fromEntity);
+        return page.map(itemMapper::toDto);
     }
 
     public List<Item> findAll() {

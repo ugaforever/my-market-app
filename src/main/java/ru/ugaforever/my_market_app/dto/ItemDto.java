@@ -21,6 +21,7 @@ public class ItemDto {
     @Builder.Default
     private Integer count = 0;
 
+    //для шаблонов
     public Long id() { return id; }
     public String title() { return title; }
     public String description() { return description; }
@@ -43,15 +44,5 @@ public class ItemDto {
 
     public boolean isInCart() {
         return count != null && count > 0;
-    }
-
-    public static ItemDto fromEntity(Item item) {
-        return ItemDto.builder()
-                .id(item.getId())
-                .title(item.getTitle())
-                .price(item.getPrice())
-                .description(item.getDescription())
-                .imgPath(item.getImgPath())
-                .build();
     }
 }

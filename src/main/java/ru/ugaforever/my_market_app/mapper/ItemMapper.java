@@ -19,10 +19,22 @@ public class ItemMapper {
 
     public Item toEntity(ItemDto dto) {
         return Item.builder()
+                .id(dto.getId())
                 .title(dto.getTitle())
                 .price(dto.getPrice())
                 .description(dto.getDescription())
                 .imgPath(dto.getImgPath())
                 .build();
     }
+
+
+/*    public static ItemDto fromEntity(Item item) {
+        return ItemDto.builder()
+                .id(item.getId())
+                .title(item.getTitle())
+                .price(item.getPrice())
+                .description(item.getDescription())
+                .imgPath(item.getImgPath())
+                .build();
+    }*/
 }

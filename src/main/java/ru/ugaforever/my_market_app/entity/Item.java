@@ -37,6 +37,7 @@ public class Item {
     private String imgPath;
 
     @Transient //не храниться в БД, вычисляемое поле
+    @Builder.Default
     private Integer count = 0;
 
     //по id
