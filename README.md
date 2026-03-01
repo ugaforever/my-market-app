@@ -32,5 +32,28 @@
 - [ ] В процессе разработки приложения делать микрокоммиты в Git, дописывать файлы описания сборки Maven/Gradle, накатки схемы БД и т. д.
 - [ ] После финального коммита сделать пуш на GitHub.
 
-##  Сборка
+##  Сборка и запуск
+
+```bash
+# В корневую директорию проекта
+cd /home/user/practicum/market/my-market-app
+
+# Сборка проекта
+mvn clean package
+
+# Сборка Docker образа с тегом my-market-app:latest
+docker build -t my-market-app:latest .
+
+# Запуск контейнера в фоновом режиме
+docker run -d --name market -p 9090:9090 my-market-app:latest
+# ИЛИ
+# Запуск контейнера и автоудаление после остановки
+docker run --rm -p 9090:9090 my-market-app:latest
+
+# Перейти на страницу сайта
+http://localhost:9090/
+http://localhost:9090/items
+```
+
+
 
