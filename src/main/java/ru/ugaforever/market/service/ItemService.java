@@ -41,12 +41,4 @@ public class ItemService {
     public Item save(Item item) {
         return itemRepository.save(item);
     }
-
-    public void deleteById(Long id) {
-        itemRepository.deleteById(id);
-    }
-
-    public boolean existsById(Long id) {
-        return itemRepository.existsById(id);
-    }
 }

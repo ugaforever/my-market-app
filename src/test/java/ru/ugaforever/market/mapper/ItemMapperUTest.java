@@ -1,4 +1,4 @@
-package ru.ugaforever.market.unit.mapper;
+package ru.ugaforever.market.mapper;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

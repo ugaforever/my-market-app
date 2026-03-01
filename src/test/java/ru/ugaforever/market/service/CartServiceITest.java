@@ -1,4 +1,4 @@
-package ru.ugaforever.market.integration.service;
+package ru.ugaforever.market.service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,12 +7,8 @@ import org.springframework.context.annotation.Import;
 import ru.ugaforever.market.config.DatabaseInitializer;
 import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
-import ru.ugaforever.market.service.CartService;
-import ru.ugaforever.market.service.ItemService;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.tuple;
