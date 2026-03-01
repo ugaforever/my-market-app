@@ -7,7 +7,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import ru.ugaforever.market.dto.ItemDTO;
@@ -27,8 +26,7 @@ public class ItemController {
     private final CartService cartService;
 
     /**
-     * Главная страница проекта с витриной товаров, доступная по адресам / и /items
-     *
+     * Главная страница проекта с витриной товаров, доступная по адресам / и /items*
      * GET /?search=[search]&sort=[sort]&pageNumber=[pageNumber]&pageSize=[pageSize]
      * GET /items?search=[search]&sort=[sort]&pageNumber=[pageNumber]&pageSize=[pageSize]
      *
@@ -98,7 +96,6 @@ public class ItemController {
 
     /**
      * Уменьшение/увеличение количества товара в корзине со страницы товаров в корзине
-     *
      * POST /items?id=[id]&search=[search]&sort=[sort]&pageNumber=[pageNumber]&pageSize=[pageSize]&action=[action]
      *
      * @param id            обязательный параметр, [id] — идентификатор товара
@@ -140,8 +137,7 @@ public class ItemController {
     }
 
     /**
-     * Уменьшение/увеличение количества товара в корзине со страницы товара
-     *
+     * Уменьшение/увеличение количества товара в корзине со страницы товара*
      * POST /items/{id}?action=[action]
      *
      * @param id        идентификатор товара

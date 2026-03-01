@@ -1,18 +1,17 @@
 package ru.ugaforever.market.service;
 
 import jakarta.persistence.EntityNotFoundException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.transaction.annotation.Transactional;
 import ru.ugaforever.market.config.DatabaseInitializer;
 import ru.ugaforever.market.dto.ItemDTO;
-import ru.ugaforever.market.entity.Item;
 import ru.ugaforever.market.entity.Order;
-import ru.ugaforever.market.entity.OrderItem;
 import ru.ugaforever.market.mapper.ItemMapper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Import(DatabaseInitializer.class)
+@Transactional  // отказ перед каждым тестом для обнудения заказов
 class OrderServiceITest {
 
     @Autowired

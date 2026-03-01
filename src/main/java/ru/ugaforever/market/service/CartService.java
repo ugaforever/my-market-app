@@ -51,7 +51,7 @@ public class CartService {
     }
 
     public void removeAllItems(Long itemId) {
-        cartMemory.remove(itemId);
+        cartMemory.removeItem(itemId);
     }
 
     public double getTotalPrice() {
@@ -75,10 +75,10 @@ public class CartService {
     }
 
     public void addToCart(Long id) {
-        cartMemory.addToCart(id);
+        cartMemory.plusItem(id);
     }
 
     public void removeFromCart(Long id) {
-        cartMemory.removeFromCart(id);
+        cartMemory.minusItem(id);
     }
 }

@@ -18,11 +18,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Cart {
     private final Map<Long, Integer> cartItems = new ConcurrentHashMap<>();
 
-    public void addToCart(Long itemId) {
+    public void plusItem(Long itemId) {
         cartItems.merge(itemId, 1, Integer::sum);
     }
 
-    public void removeFromCart(Long itemId) {
+    public void minusItem(Long itemId) {
         cartItems.computeIfPresent(itemId, (id, count) -> {
             if (count <= 1) {
                 return null;  // Удаляем товар из корзины
@@ -33,19 +33,6 @@ public class Cart {
 
     public int getCountInCart(Long itemId) {
         return cartItems.getOrDefault(itemId, 0);
-    }
-
-    public void clearCart() {
-        cartItems.clear();
-    }
-
-    public void removeAllItems(Long itemId) {
-        cartItems.remove(itemId);
-    }
-
-    // Получить общее количество товаров в корзине
-    public int getTotalItems() {
-        return cartItems.values().stream().mapToInt(Integer::intValue).sum();
     }
 
     public boolean isEmpty() {
@@ -64,7 +51,7 @@ public class Cart {
         cartItems.clear();
     }
 
-    public void remove(Long itemId) {
+    public void removeItem(Long itemId) {
         cartItems.remove(itemId);
     }
 }

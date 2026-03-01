@@ -1,14 +1,12 @@
 package ru.ugaforever.market.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @Table(name = "order_items")
 @Data
+@ToString(exclude = "order")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
