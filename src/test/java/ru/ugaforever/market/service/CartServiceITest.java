@@ -94,33 +94,25 @@ class CartServiceITest {
     @Test
     void testGetTotalPrice() {
         // Arrange
-        Long id1 = 1L;
-        Double price1 = 1000.0;
-        Item item1 = Item.builder().id(id1).title("1").description("1").price(price1).build();
-        itemService.save(item1);
+        Item item1 = itemService.findById(1L);
+        Item item2 = itemService.findById(2L);
 
-        Long id2 = 2L;
-        Double price2 = 2000.0;
-        Item item2 = Item.builder().id(id2).title("2").description("2").price(price2).build();
-        itemService.save(item2);
-
-        cartService.addToCart(id1);
-        cartService.addToCart(id1);
-        cartService.addToCart(id2);
-        cartService.addToCart(id2);
+        cartService.addToCart(item1.getId());
+        cartService.addToCart(item1.getId());
+        cartService.addToCart(item2.getId());
+        cartService.addToCart(item2.getId());
 
         // Act
         double sum = cartService.getTotalPrice();
 
         // Assert
-        assertThat(sum).isEqualTo(6000.0);
+        assertThat(sum).isEqualTo(1998.0);
     }
+
     @Test
     void testGetCountInCart() {
         // Arrange
         Long id = 1L;
-        Item item = Item.builder().id(id).title("1").description("1").price(1.0).build();
-        itemService.save(item);
 
         cartService.addToCart(id);
         cartService.addToCart(id);

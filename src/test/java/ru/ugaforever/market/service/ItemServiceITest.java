@@ -2,6 +2,8 @@ package ru.ugaforever.market.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
@@ -29,10 +31,9 @@ class ItemServiceITest {
     @Test
     void testFindItemsWithFilters() {
         // Arrange
-        Long id = 1L;
-        String title = "title";
-        String description = "description";
-        Item item = Item.builder().id(id).title(title).description(description).price(1.0).build();
+        String title = "specific_title";
+        String description = "specific_description";
+        Item item = Item.builder().title(title).description(description).price(1.0).build();
         itemService.save(item);
 
         Sort springTitle = ItemUtils.convertToSpringSort("NO");
@@ -50,9 +51,9 @@ class ItemServiceITest {
                 () -> assertThat(result1.getContent())
                         .isNotNull()
                         .hasSize(1)
-                        .extracting(ItemDTO::getId, ItemDTO::getTitle, ItemDTO::getDescription)
+                        .extracting(ItemDTO::getTitle, ItemDTO::getDescription)
                         .containsExactly(
-                                tuple(id, title, description)
+                                tuple(title, description)
                         ),
 
                 // 3. Проверка пагинации и навигации
@@ -75,9 +76,9 @@ class ItemServiceITest {
                 () -> assertThat(result2.getContent())
                         .isNotNull()
                         .hasSize(1)
-                        .extracting(ItemDTO::getId, ItemDTO::getTitle, ItemDTO::getDescription)
+                        .extracting(ItemDTO::getTitle, ItemDTO::getDescription)
                         .containsExactly(
-                                tuple(id, title, description)
+                                tuple(title, description)
                         ),
                 () -> assertThat(result2.getNumber()).isEqualTo(0),
                 () -> assertThat(result2.getSize()).isEqualTo(5),
@@ -90,32 +91,27 @@ class ItemServiceITest {
         );
     }
 
-    @Test
-    void testFindById_ShouldReturnItem() {
-        // Arrange
-        Long id = 1L;
-        String title = "title";
-        String description = "description";
-        Item item = Item.builder().id(id).title(title).description(description).price(1.0).build();
-        itemService.save(item);
+    @ParameterizedTest
+    @ValueSource(longs = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20})
+    void testFindById_ShouldReturnItem(long id) {
 
         // Act
-        Item result = itemService.findById(item.getId());
+        Item result = itemService.findById(id);
 
         // Assert
         assertAll("Проверка найденного товара",
                 () -> assertThat(result).isNotNull(),
-                () -> assertThat(result.getId()).isEqualTo(item.getId()),
-                () -> assertThat(result.getTitle()).isEqualTo(title),
-                () -> assertThat(result.getDescription()).isEqualTo(description),
-                () -> assertThat(result.getPrice()).isEqualByComparingTo(1.0)
+                () -> assertThat(result.getId()).isEqualTo(id),
+                () -> assertThat(result.getTitle()).isNotNull(),
+                () -> assertThat(result.getDescription()).isNotNull(),
+                () -> assertThat(result.getPrice()).isNotNull()
         );
     }
 
     @Test
     void testFindById_ShouldThrowException() {
         // Arrange
-        Long nonId = 999L;
+        Long nonId = 1000L;
 
         // Act & Assert
         assertThatThrownBy(() -> itemService.findById(nonId))

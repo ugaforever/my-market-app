@@ -23,10 +23,6 @@ public class OrderService {
     private final ItemRepository itemRepository;
     private final Cart cartMemory;
 
-    public List<Order> findAll() {
-        return orderRepository.findAll();
-    }
-
     public Order findById(Long id) {
         return orderRepository.findByIdWithItems(id)
                 .orElseThrow(() -> new EntityNotFoundException("Заказ с ID " + id + " не найден"));
