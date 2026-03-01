@@ -1,7 +1,7 @@
 package ru.ugaforever.market.util;
 
 import org.springframework.data.domain.Sort;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,14 +12,14 @@ public final class ItemUtils {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    public static List<List<ItemDto>> groupItemsForDisplay(List<ItemDto> items, int itemsPerRow){
-        List<List<ItemDto>> rows = new ArrayList<>();
+    public static List<List<ItemDTO>> groupItemsForDisplay(List<ItemDTO> items, int itemsPerRow){
+        List<List<ItemDTO>> rows = new ArrayList<>();
         for (int i = 0; i < items.size(); i += itemsPerRow) {
             int end = Math.min(i + itemsPerRow, items.size());
-            List<ItemDto> row = new ArrayList<>(items.subList(i, end));
+            List<ItemDTO> row = new ArrayList<>(items.subList(i, end));
 
             while (row.size() < itemsPerRow) {
-                row.add(ItemDto.builder()
+                row.add(ItemDTO.builder()
                         .id(-1L)
                         .title("")
                         .description("")

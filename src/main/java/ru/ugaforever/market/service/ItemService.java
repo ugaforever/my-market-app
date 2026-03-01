@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
 import ru.ugaforever.market.mapper.ItemMapper;
 import ru.ugaforever.market.repository.ItemRepository;
@@ -20,7 +20,7 @@ public class ItemService {
     private final ItemRepository itemRepository;
     private final ItemMapper itemMapper;
 
-    public Page<ItemDto> findItemsWithFilters(String search, Pageable pageable) {
+    public Page<ItemDTO> findItemsWithFilters(String search, Pageable pageable) {
         Page<Item> page;
 
         if (StringUtils.hasText(search)) {

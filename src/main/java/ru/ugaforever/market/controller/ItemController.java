@@ -10,7 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
 import ru.ugaforever.market.service.CartService;
 import ru.ugaforever.market.service.ItemService;
@@ -62,11 +62,11 @@ public class ItemController {
         );
 
         // Получаем страницу товаров через сервис
-        Page<ItemDto> itemsPage = itemService.findItemsWithFilters(
+        Page<ItemDTO> itemsPage = itemService.findItemsWithFilters(
                 search, sortedPageable);
 
         // Разбиваем список товаров на ряды по 3 в ряд
-        List<List<ItemDto>> itemsRows = ItemUtils.groupItemsForDisplay(itemsPage.getContent(), 3);
+        List<List<ItemDTO>> itemsRows = ItemUtils.groupItemsForDisplay(itemsPage.getContent(), 3);
 
         // Добавляем информацию о количестве в корзине
         itemsPage.getContent().forEach(item ->

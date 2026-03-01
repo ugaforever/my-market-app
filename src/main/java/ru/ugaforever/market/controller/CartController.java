@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.service.CartService;
 
 import java.util.List;
@@ -28,7 +28,7 @@ public class CartController {
     @GetMapping("/items")
     public ModelAndView getItemsCart(Model model) {
 
-        List<ItemDto> itemsCart = cartService.getCartItems();
+        List<ItemDTO> itemsCart = cartService.getCartItems();
 
         ModelAndView modelAndView = new ModelAndView("cart");
         modelAndView.addObject("items", itemsCart);

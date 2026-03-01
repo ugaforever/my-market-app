@@ -2,7 +2,7 @@ package ru.ugaforever.market.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
 import ru.ugaforever.market.model.Cart;
 import ru.ugaforever.market.repository.ItemRepository;
@@ -22,7 +22,7 @@ public class CartService {
     private final ItemRepository itemRepository;
     private final Cart cartMemory;
 
-    public List<ItemDto> getCartItems() {
+    public List<ItemDTO> getCartItems() {
         if (cartMemory.isEmpty()) {
             return Collections.emptyList();
         }
@@ -34,7 +34,7 @@ public class CartService {
                     Long itemId = item.getId();
                     int quantityInCart = cartMemory.getCount(itemId);
 
-                    return ItemDto.builder()
+                    return ItemDTO.builder()
                             .id(itemId)
                             .title(item.getTitle())
                             .description(item.getDescription())

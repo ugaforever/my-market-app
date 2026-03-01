@@ -4,7 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
 import ru.ugaforever.market.entity.Order;
 import ru.ugaforever.market.entity.OrderItem;
@@ -36,12 +36,12 @@ public class OrderService {
         return orderRepository.findAllWithItems();
     }
 
-    public Long createOrder(List<ItemDto> items) {
+    public Long createOrder(List<ItemDTO> items) {
         Order order = new Order();
 
         long totalSum = 0L;
 
-        for (ItemDto itemDto : items) {
+        for (ItemDTO itemDto : items) {
 
             // из БД
             Item item = itemRepository.findById(itemDto.getId())

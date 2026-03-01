@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Order;
 import ru.ugaforever.market.service.CartService;
 import ru.ugaforever.market.service.OrderService;
@@ -67,7 +67,7 @@ public class OrderController {
      */
     @PostMapping("/buy")
     public String createOrderFromCart(){
-        List<ItemDto> itemsCart = cartService.getCartItems();
+        List<ItemDTO> itemsCart = cartService.getCartItems();
 
         if (itemsCart.isEmpty()) {
             throw new IllegalStateException("Корзина пуста");
