@@ -176,36 +176,4 @@ public class ItemController {
 
         return modelAndView;
     }
-
-
-
-
-
-
-
-    /*
-    @GetMapping("/{id}")
-    public String getItemDetails(@PathVariable Long id, Model model) {
-        Item item = itemService.findById(id);
-        if (item == null) {
-            return "redirect:/items";
-        }
-
-        // Устанавливаем текущее количество в корзине
-        //item.setCount(cart.getItemCount(id));
-
-        model.addAttribute("item", item);
-        return "item-detail"; // Имя шаблона (ваш HTML)
-    }
-
-    @PostMapping("/{id}")
-    public String updateItemInCart(@PathVariable Long id,
-                                   @RequestParam String action,
-                                   Model model) {
-        //cart.updateQuantity(id, action);
-
-        // Перенаправляем обратно на страницу товара
-        return "redirect:/items/" + id;
-    }*/
-
 }

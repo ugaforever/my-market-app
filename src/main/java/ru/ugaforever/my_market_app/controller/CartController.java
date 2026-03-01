@@ -22,6 +22,12 @@ public class CartController {
 
     private final CartService cartService;
 
+    /**
+     * Эндпоинт получения страницы со списком товаров в корзине
+     *
+     * @param model
+     * @return
+     */
     @GetMapping("/items")
     public ModelAndView getItemsCart(Model model) {
 
@@ -61,12 +67,4 @@ public class CartController {
 
         return getItemsCart(model);
     }
-
-        /*
-
-    @DeleteMapping("/items/{itemId}")
-    public String removeFromCart(@PathVariable Long itemId) {
-        cart.removeItem(itemId);
-        return "redirect:/cart/items";
-    }*/
 }

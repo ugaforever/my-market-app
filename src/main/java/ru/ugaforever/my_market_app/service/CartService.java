@@ -32,7 +32,7 @@ public class CartService {
         return items.stream()
                 .map(item -> {
                     Long itemId = item.getId();
-                    int quantityInCart = cartMemory.getOrDefault(itemId, 0);
+                    int quantityInCart = cartMemory.getCount(itemId);
 
                     return ItemDto.builder()
                             .id(itemId)
@@ -54,7 +54,6 @@ public class CartService {
         cartMemory.remove(itemId);
     }
 
-    // Получить общую цену товаров в корзине
     public double getTotalPrice() {
         if (cartMemory.isEmpty()) {
             return 0.0;
@@ -65,7 +64,7 @@ public class CartService {
         return items.stream()
                 .mapToDouble(item -> {
                     double price = item.getPrice().doubleValue();
-                    int quantity = cartMemory.getOrDefault(item.getId(), 0);
+                    int quantity = cartMemory.getCount(item.getId());
                     return price * quantity;
                 })
                 .sum();
