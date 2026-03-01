@@ -1,10 +1,10 @@
-package ru.ugaforever.my_market_app;
+package ru.ugaforever.market;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MyMarketAppApplicationTests {
+class MarketApplicationTests {
 
 	@Test
 	void contextLoads() {

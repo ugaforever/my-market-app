@@ -1,16 +1,16 @@
-package ru.ugaforever.my_market_app.service;
+package ru.ugaforever.market.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.ugaforever.my_market_app.dto.ItemDto;
-import ru.ugaforever.my_market_app.entity.Item;
-import ru.ugaforever.my_market_app.entity.Order;
-import ru.ugaforever.my_market_app.entity.OrderItem;
-import ru.ugaforever.my_market_app.model.Cart;
-import ru.ugaforever.my_market_app.repository.ItemRepository;
-import ru.ugaforever.my_market_app.repository.OrderRepository;
+import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.entity.Item;
+import ru.ugaforever.market.entity.Order;
+import ru.ugaforever.market.entity.OrderItem;
+import ru.ugaforever.market.model.Cart;
+import ru.ugaforever.market.repository.ItemRepository;
+import ru.ugaforever.market.repository.OrderRepository;
 
 import java.util.List;
 

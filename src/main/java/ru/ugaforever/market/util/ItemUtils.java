@@ -1,7 +1,7 @@
-package ru.ugaforever.my_market_app.util;
+package ru.ugaforever.market.util;
 
 import org.springframework.data.domain.Sort;
-import ru.ugaforever.my_market_app.dto.ItemDto;
+import ru.ugaforever.market.dto.ItemDto;
 
 import java.util.ArrayList;
 import java.util.List;

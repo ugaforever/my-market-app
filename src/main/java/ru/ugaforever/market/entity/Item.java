@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app.entity;
+package ru.ugaforever.market.entity;
 
 import jakarta.persistence.*;
 import lombok.Builder;

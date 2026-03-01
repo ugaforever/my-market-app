@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app.service;
+package ru.ugaforever.market.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -7,11 +7,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import ru.ugaforever.my_market_app.dto.ItemDto;
-import ru.ugaforever.my_market_app.entity.Item;
-import ru.ugaforever.my_market_app.mapper.ItemMapper;
-import ru.ugaforever.my_market_app.repository.ItemRepository;
-import java.util.List;
+import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.entity.Item;
+import ru.ugaforever.market.mapper.ItemMapper;
+import ru.ugaforever.market.repository.ItemRepository;
 
 @Service
 @Transactional
@@ -32,10 +31,6 @@ public class ItemService {
         }
 
         return page.map(itemMapper::toDto);
-    }
-
-    public List<Item> findAll() {
-        return itemRepository.findAll();
     }
 
     public Item findById(Long id) {

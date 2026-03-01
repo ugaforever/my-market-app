@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app.controller;
+package ru.ugaforever.market.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,13 +10,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import ru.ugaforever.my_market_app.dto.ItemDto;
-import ru.ugaforever.my_market_app.entity.Item;
-import ru.ugaforever.my_market_app.service.CartService;
-import ru.ugaforever.my_market_app.service.ItemService;
-import ru.ugaforever.my_market_app.util.ItemUtils;
+import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.entity.Item;
+import ru.ugaforever.market.service.CartService;
+import ru.ugaforever.market.service.ItemService;
+import ru.ugaforever.market.util.ItemUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j  // (log)

@@ -1,7 +1,7 @@
 # Read Me First
 The following was discovered as part of building this project:
 
-* The original package name 'ru.ugaforever.my-market-app' is invalid and this project uses 'ru.ugaforever.my_market_app' instead.
+* The original package name 'ru.ugaforever.my-market-app' is invalid and this project uses 'ru.ugaforever.market' instead.
 
 # Getting Started
 

@@ -1,13 +1,12 @@
-package ru.ugaforever.my_market_app.config;
+package ru.ugaforever.market.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import ru.ugaforever.my_market_app.entity.Item;
-import ru.ugaforever.my_market_app.repository.ItemRepository;
+import ru.ugaforever.market.entity.Item;
+import ru.ugaforever.market.repository.ItemRepository;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @Component

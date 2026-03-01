@@ -1,12 +1,11 @@
-package ru.ugaforever.my_market_app.repository;
+package ru.ugaforever.market.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import ru.ugaforever.my_market_app.entity.Order;
+import ru.ugaforever.market.entity.Order;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 

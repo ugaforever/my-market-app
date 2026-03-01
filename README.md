@@ -30,7 +30,7 @@ http://localhost:9090/items
 
 ```bash
 # В корневую директорию проекта
-cd /home/user/practicum/market/my-market-app
+cd ./my-market-app
 
 # Сборка JAR
 mvn clean package
@@ -47,7 +47,7 @@ http://localhost:9090/items
 
 ```bash
 # В корневую директорию проекта
-cd /home/user/practicum/market/my-market-app
+cd ./my-market-app
 
 # Сборка проекта
 mvn clean package

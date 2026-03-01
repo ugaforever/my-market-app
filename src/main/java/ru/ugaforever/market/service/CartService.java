@@ -1,11 +1,11 @@
-package ru.ugaforever.my_market_app.service;
+package ru.ugaforever.market.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import ru.ugaforever.my_market_app.dto.ItemDto;
-import ru.ugaforever.my_market_app.entity.Item;
-import ru.ugaforever.my_market_app.model.Cart;
-import ru.ugaforever.my_market_app.repository.ItemRepository;
+import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.entity.Item;
+import ru.ugaforever.market.model.Cart;
+import ru.ugaforever.market.repository.ItemRepository;
 
 import java.util.Collections;
 import java.util.List;

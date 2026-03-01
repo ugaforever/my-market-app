@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app.model;
+package ru.ugaforever.market.model;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

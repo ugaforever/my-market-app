@@ -1,8 +1,8 @@
-package ru.ugaforever.my_market_app.mapper;
+package ru.ugaforever.market.mapper;
 
 import org.springframework.stereotype.Component;
-import ru.ugaforever.my_market_app.dto.ItemDto;
-import ru.ugaforever.my_market_app.entity.Item;
+import ru.ugaforever.market.dto.ItemDto;
+import ru.ugaforever.market.entity.Item;
 
 @Component
 public class ItemMapper {
@@ -26,15 +26,4 @@ public class ItemMapper {
                 .imgPath(dto.getImgPath())
                 .build();
     }
-
-
-/*    public static ItemDto fromEntity(Item item) {
-        return ItemDto.builder()
-                .id(item.getId())
-                .title(item.getTitle())
-                .price(item.getPrice())
-                .description(item.getDescription())
-                .imgPath(item.getImgPath())
-                .build();
-    }*/
 }

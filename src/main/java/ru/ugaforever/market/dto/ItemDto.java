@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app.dto;
+package ru.ugaforever.market.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -29,19 +29,5 @@ public class ItemDto {
 
     public Integer сount() {
         return count != null ? count : 0;
-    }
-
-    public void incrementCount() {
-        this.count = (this.count == null ? 0 : this.count) + 1;
-    }
-
-    public void decrementCount() {
-        if (this.count != null && this.count > 0) {
-            this.count--;
-        }
-    }
-
-    public boolean isInCart() {
-        return count != null && count > 0;
     }
 }
