@@ -6,7 +6,6 @@ import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ugaforever.market.dto.ItemDTO;
 import ru.ugaforever.market.entity.Item;
-import ru.ugaforever.market.mapper.ItemMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

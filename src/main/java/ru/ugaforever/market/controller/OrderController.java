@@ -24,11 +24,9 @@ public class OrderController {
     /**
      * Эндпоинт получения страницы со списком заказов
      *
-     * @param model
-     * @return
      */
     @GetMapping("/orders")
-    public ModelAndView getOrders(Model model) {
+    public ModelAndView getOrders() {
 
         List<Order> orders = orderService.findAllWithItems();
 
@@ -43,14 +41,11 @@ public class OrderController {
      *
      * @param id            идентификатор заказа
      * @param newOrder      опциональный параметр, true если совершён переход с кнопки покупки товаров (по умолчанию false)
-     * @param model
-     * @return
      */
     @GetMapping("/orders/{id}")
     public ModelAndView getOrderById(
             @PathVariable Long id,
-            @RequestParam (required = false, defaultValue = "false")  Boolean newOrder,
-            Model model) {
+            @RequestParam (required = false, defaultValue = "false")  Boolean newOrder) {
 
         Order order = orderService.findById(id);
 
@@ -63,7 +58,6 @@ public class OrderController {
     /**
      * Эндпоинт совершения заказа
      *
-     * @return
      */
     @PostMapping("/buy")
     public String createOrderFromCart(){

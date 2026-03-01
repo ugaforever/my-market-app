@@ -36,16 +36,13 @@ public class ItemController {
      * @param sort          опциональный параметр, [sort] — способ сортировки товаров: NO — без сортировки (значение по умолчанию), ALPHA — по названию, PRICE — по цене
      * @param pageNumber    опциональный параметр, [pageNumber] — номер текущей страницы с товарами (по умолчанию первая страница — 1)
      * @param pageSize      опциональный параметр, [pageSize] — число товаров на странице с товарами (по умолчанию первая страница — 5)
-     * @param model
-     * @return
      */
     @GetMapping({"/items", "/"})
      public ModelAndView getItems(
             @RequestParam(required = false) String search,
             @RequestParam(required = false, defaultValue = "NO") String sort,
             @RequestParam(required = false, defaultValue = "1") int pageNumber,
-            @RequestParam(required = false, defaultValue = "5") int pageSize,
-            Model model) {
+            @RequestParam(required = false, defaultValue = "5") int pageSize) {
 
         if (pageNumber < 1) {
             pageNumber = 1;
@@ -87,7 +84,7 @@ public class ItemController {
      * @param id - товар
      */
     @GetMapping("/items/{id}")
-    public ModelAndView getItemById(@PathVariable Long id, Model model) {
+    public ModelAndView getItemById(@PathVariable Long id) {
         Item item = itemService.findById(id);
 
         // Добавляем информацию о количестве в корзине
@@ -110,8 +107,6 @@ public class ItemController {
      * @param sort          опциональный параметр, [sort] — способ сортировки товаров: NO — без сортировки (значение по умолчанию), ALPHA — по названию, PRICE — по цене
      * @param pageNumber    опциональный параметр, [pageNumber] — номер текущей страницы с товарами (по умолчанию первая страница — 1)
      * @param pageSize      опциональный параметр, [pageSize] — число товаров на странице с товарами (по умолчанию первая страница — 5)
-     * @param model
-     * @return
      */
     @PostMapping("/items")
     public String handleItemAction(
@@ -120,8 +115,7 @@ public class ItemController {
             @RequestParam(required = false) String search,
             @RequestParam(required = false, defaultValue = "NO") String sort,
             @RequestParam(required = false, defaultValue = "1") int pageNumber,
-            @RequestParam(required = false, defaultValue = "5") int pageSize,
-            Model model) {
+            @RequestParam(required = false, defaultValue = "5") int pageSize) {
 
         //todo сделать через аспекты наконец-таки !!
         /*log.info("Received request: id='{}', action='{}', search='{}', sort='{}', pageNumber='{}', pageSize='{}'",
@@ -152,14 +146,11 @@ public class ItemController {
      *
      * @param id        идентификатор товара
      * @param action    обязательный параметр, объект действия с товаром, [action] — значение MINUS — уменьшить число товаров с id в корзине на один, PLUS — увеличить число товаров с id в корзине на один
-     * @param model
-     * @return
      */
     @PostMapping("/items/{id}")
     public ModelAndView handleItemActionById(
             @PathVariable Long id,
-            @RequestParam String action,
-            Model model) {
+            @RequestParam String action) {
 
         Item item = itemService.findById(id);
 

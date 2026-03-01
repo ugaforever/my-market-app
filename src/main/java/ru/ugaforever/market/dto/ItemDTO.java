@@ -25,9 +25,9 @@ public class ItemDTO {
     public String title() { return title; }
     public String description() { return description; }
     public Double price() { return price; }
-    public String imgPath() { return imgPath; }
 
-    public Integer сount() {
+    //public String imgPath() { return imgPath; }
+    /*public Integer сount() {
         return count != null ? count : 0;
-    }
+    }*/
 }

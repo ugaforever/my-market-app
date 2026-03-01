@@ -22,11 +22,9 @@ public class CartController {
     /**
      * Эндпоинт получения страницы со списком товаров в корзине
      *
-     * @param model
-     * @return
      */
     @GetMapping("/items")
-    public ModelAndView getItemsCart(Model model) {
+    public ModelAndView getItemsCart() {
 
         List<ItemDTO> itemsCart = cartService.getCartItems();
 
@@ -44,14 +42,11 @@ public class CartController {
      *
      * @param id        обязательный параметр, [id] — идентификатор товара
      * @param action    обязательный параметр, объект действия с товаром, [action] — значение MINUS — уменьшить число товаров с id в корзине на один, PLUS — увеличить число товаров с id в корзине на один, DELETE — удалить товар с id из корзины
-     * @param model
-     * @return
      */
     @PostMapping("/items")
     public ModelAndView handleItemActionById(
             @RequestParam Long id,
-            @RequestParam String action,
-            Model model) {
+            @RequestParam String action) {
 
         // Обработка действий
         if ("PLUS".equals(action)) {
@@ -62,6 +57,6 @@ public class CartController {
             cartService.removeAllItems(id);
         }
 
-        return getItemsCart(model);
+        return getItemsCart();
     }
 }
