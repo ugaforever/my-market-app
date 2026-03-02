@@ -36,7 +36,6 @@ public class CartController {
 
     /**
      * уменьшение/увеличение количества товара в корзине со страницы корзины
-     *
      * POST /cart/items?id=[id]&action=[action]
      *
      * @param id        обязательный параметр, [id] — идентификатор товара
@@ -56,6 +55,12 @@ public class CartController {
             cartService.removeAllItems(id);
         }
 
-        return getItemsCart();
+        List<ItemDTO> itemsCart = cartService.getCartItems();
+
+        ModelAndView modelAndView = new ModelAndView("cart");
+        modelAndView.addObject("items", itemsCart);
+        modelAndView.addObject("total", cartService.getTotalPrice());
+
+        return modelAndView;
     }
 }

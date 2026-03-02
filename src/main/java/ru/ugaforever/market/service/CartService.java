@@ -63,7 +63,7 @@ public class CartService {
 
         return items.stream()
                 .mapToDouble(item -> {
-                    double price = item.getPrice().doubleValue();
+                    double price = item.getPrice();
                     int quantity = cartMemory.getCount(item.getId());
                     return price * quantity;
                 })
