@@ -9,7 +9,6 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.ugaforever.market.config.DatabaseInitializer;
-import ru.ugaforever.market.service.CartService;
 
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -23,9 +22,6 @@ class CartControllerITest {
 
     @Autowired
     private MockMvc mockMvc;
-
-    @Autowired
-    private CartService cartService;
 
     @Test
     void testGetItemsCart_ShouldReturnEmptyCart_WhenNoItems() throws Exception {
@@ -130,8 +126,4 @@ class CartControllerITest {
                 .andExpect(model().attributeExists("total"))
                 .andExpect(model().attribute("total", 0.0));
     }
-
-
-    //todo
-    //TestHandleItemActionById_WithPlusAction_ShouldAddMultipleItems
 }
