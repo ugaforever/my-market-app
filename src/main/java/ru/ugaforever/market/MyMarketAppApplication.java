@@ -1,4 +1,4 @@
-package ru.ugaforever.my_market_app;
+package ru.ugaforever.market;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
