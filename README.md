@@ -30,13 +30,13 @@ http://localhost:9090/items
 
 ```bash
 # В корневую директорию проекта
-cd ./my-market-app
+cd ./market-backend-mvc
 
 # Сборка JAR
 mvn clean package
 
 # Запуск
-java -jar ./target/my-market-app-0.0.1-SNAPSHOT.jar
+java -jar ./target/market-backend-mvc-0.0.1-SNAPSHOT.jar
 
 # Перейти на страницу сайта
 http://localhost:9090/
@@ -47,19 +47,19 @@ http://localhost:9090/items
 
 ```bash
 # В корневую директорию проекта
-cd ./my-market-app
+cd ./market-backend-mvc
 
 # Сборка проекта
 mvn clean package
 
-# Сборка Docker образа с тегом my-market-app:latest
-docker build -t my-market-app:latest .
+# Сборка Docker образа с тегом market-backend-mvc:latest
+docker build -t market-backend-mvc:latest .
 
 # Запуск контейнера в фоновом режиме
-docker run -d --name market -p 9090:9090 my-market-app:latest
+docker run -d --name market -p 9090:9090 market-backend-mvc:latest
 # ИЛИ
 # Запуск контейнера и автоудаление после остановки
-docker run --rm -p 9090:9090 my-market-app:latest
+docker run --rm -p 9090:9090 market-backend-mvc:latest
 
 # Перейти на страницу сайта
 http://localhost:9090/
