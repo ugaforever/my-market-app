@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>ru.ugaforever</groupId>
-	<artifactId>my-market-app</artifactId>
+	<artifactId>market-backend-mvc</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>my-market-app</name>
+	<name>market-backend-mvc</name>
 	<description>Spring Boot + Spring Data JPA</description>
 
 	<properties>
